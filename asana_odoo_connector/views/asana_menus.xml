@@ -5,7 +5,7 @@
         <record id="action_view_asana_projects" model="ir.actions.act_window">
             <field name="name">Asana Projects</field>
             <field name="res_model">project.project</field>
-            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_mode">kanban,list,form</field>
             <field name="domain">[('asana_ref', '!=', False)]</field>
             <field name="context">{'default_asana_ref': 'New'}</field>
             <field name="help" type="html">
