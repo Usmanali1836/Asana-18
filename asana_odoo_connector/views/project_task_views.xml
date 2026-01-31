@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--This is the inherited form view of the model project task-->
+    <record id="view_project_task_form_inherit_asana_connector" model="ir.ui.view">
+        <field name="name">
+            project.task.view.form.inherit.asana.connector
+        </field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_push_to_asana" string="Push to Asana" type="object" class="oe_highlight" invisible="asana_ref"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Asana">
+                    <group>
+                        <group>
+                            <field name="asana_ref"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_asana" type="object" class="oe_stat_button" icon="fa-custom-asana" invisible="not asana_ref">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Asana</span>
+                    </div>
+                    <i class="fa fa-external-link ms-1"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

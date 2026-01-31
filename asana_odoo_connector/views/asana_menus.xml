@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Window Action for Asana Projects -->
+        <record id="action_view_asana_projects" model="ir.actions.act_window">
+            <field name="name">Asana Projects</field>
+            <field name="res_model">project.project</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[('asana_ref', '!=', False)]</field>
+            <field name="context">{'default_asana_ref': 'New'}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No Asana Projects found
+                </p>
+                <p>
+                    Go to Configuration to import projects from Asana.
+                </p>
+            </field>
+        </record>
+
+        <!-- Top Level Menu -->
+        <menuitem id="menu_root_asana_connector"
+                  name="Asana"
+                  web_icon="asana_odoo_connector,static/description/icon.png"
+                  sequence="10"/>
+
+        <!-- Project Menu -->
+        <menuitem id="menu_asana_projects"
+                  name="Projects"
+                  parent="menu_root_asana_connector"
+                  action="action_view_asana_projects"
+                  sequence="1"/>
+
+        <!-- Configuration Menu -->
+        <menuitem id="menu_asana_config_settings"
+                  name="Configuration"
+                  parent="menu_root_asana_connector"
+                  sequence="100"/>
+
+        <!-- Link existing config action to this menu -->
+        <record id="action_asana_config_settings" model="ir.actions.act_window">
+            <field name="name">Settings</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.config.settings</field>
+            <field name="view_mode">form</field>
+            <field name="target">inline</field>
+            <field name="context">{'module' : 'asana_odoo_connector'}</field>
+        </record>
+
+        <menuitem id="menu_asana_settings_action"
+                  name="Settings"
+                  parent="menu_asana_config_settings"
+                  action="action_asana_config_settings"
+                  sequence="1"/>
+
+    </data>
+</odoo>
